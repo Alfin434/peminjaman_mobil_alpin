@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JuraganMobil — Luxury Car Rental</title>
+    <!-- Tailwind CSS + Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Playfair+Display:ital,wght@0,500;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #faf9f6; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        
+        .blue-gradient { background: linear-gradient(135deg, #0A2647 0%, #2C74B3 100%); }
+        .nav-blur { backdrop-filter: blur(16px) saturate(180%); }
+        .card-shadow { box-shadow: 0 25px 50px -12px rgba(10,38,71,0.15); }
+        .video-overlay { background: linear-gradient(0deg, rgba(10,38,71,0.9) 0%, rgba(10,38,71,0.3) 50%, rgba(10,38,71,0.1) 100%); }
+        
+        .accent-blue-text { color: #2C74B3; }
+        .accent-blue-border { border-color: #2C74B3; }
+        .hover-blue:hover { color: #2C74B3; }
+        .bg-deep-navy { background-color: #0A1929; }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .animate-bounce {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+            50% { transform: translateY(0); animation-timing-function: cubic-bezier(0,0,0.2,1); }
+        }
+        .transition-smooth { transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="text-[#0A1929] antialiased">
+
+<!-- NAVBAR (Fixed) -->
+<nav class="fixed w-full z-50 px-4 md:px-8 py-4 transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto flex items-center justify-between bg-white/90 nav-blur border border-white/30 rounded-full px-8 py-3 card-shadow">
+        <a href="#" class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-deep-navy rounded-full flex items-center justify-center">
+                <span class="text-white font-serif text-xl font-bold">J</span>
+            </div>
+            <span class="text-2xl font-serif font-bold tracking-tight text-deep-navy">Juragan<span class="accent-blue-text">Mobil</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-10">
+            <a href="#paket" class="text-sm font-medium uppercase tracking-widest text-deep-navy/80 hover:text-blue-600 transition">Armada</a>
+            <a href="#cara-sewa" class="text-sm font-medium uppercase tracking-widest text-deep-navy/80 hover:text-blue-600 transition">Cara Sewa</a>
+            <a href="#testimonial" class="text-sm font-medium uppercase tracking-widest text-deep-navy/80 hover:text-blue-600 transition">Testimonial</a>
+            <!-- Menu statis tanpa backend: semua tombol menggunakan alert demo -->
+            <a href="#" onclick="alertDemo('Riwayat Pinjaman membutuhkan login. Demo: ini adalah mode statis.')" class="text-sm font-medium uppercase tracking-widest text-deep-navy/80 hover:text-blue-600 transition">Riwayat Pinjaman</a>
+            <button onclick="alertDemo('Silakan login melalui sistem sebenarnya. Demo statis tidak memerlukan login.')" class="px-8 py-3 rounded-full bg-deep-navy text-white font-semibold text-sm hover:bg-[#2C74B3] transition-all shadow-lg">Masuk</button>
+        </div>
+
+        <button class="md:hidden p-2 rounded-full bg-deep-navy/5" onclick="alert('Menu navigasi tersedia dalam versi desktop.')">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO SECTION dengan video -->
+<section class="relative h-screen min-h-[800px] overflow-hidden">
+    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-fast-driving-in-a-modern-car-at-night-34440-large.mp4" type="video/mp4">
+    </video>
+
+    <div class="absolute inset-0 video-overlay"></div>
+
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+        <div class="max-w-5xl mx-auto">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-blue-500/20 backdrop-blur-sm border border-blue-400/30 text-blue-200 text-xs uppercase tracking-[0.3em] mb-8 font-semibold">Premium Car Rental</span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white leading-[1.1] mb-6">Elevate Your <span class="accent-blue-text italic">Journey</span></h1>
+            <p class="text-xl text-white/80 max-w-2xl mx-auto font-light mb-12">Lebih dari sekadar sewa mobil — kami menghadirkan pengalaman berkendara kelas dunia dengan armada premium pilihan.</p>
+            
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-4 max-w-3xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <input type="text" id="searchCarInput" placeholder="Cari mobil impian..." class="flex-1 px-6 py-4 rounded-2xl bg-white/95 text-deep-navy placeholder:text-deep-navy/40 outline-none focus:ring-2 focus:ring-blue-500">
+                    <button id="exploreBtn" class="px-8 py-4 blue-gradient text-white font-semibold rounded-2xl hover:opacity-90 transition-all shadow-xl whitespace-nowrap">Jelajahi Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div class="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center">
+            <div class="w-1 h-2 bg-blue-400 rounded-full mt-2"></div>
+        </div>
+    </div>
+</section>
+
+<!-- STATISTIK -->
+<section class="py-20 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div><div class="text-4xl md:text-5xl font-serif font-bold text-deep-navy">15+</div><div class="text-sm uppercase tracking-widest text-slate-500 mt-2">Tahun Pengalaman</div></div>
+        <div><div class="text-4xl md:text-5xl font-serif font-bold text-blue-600">2.500+</div><div class="text-sm uppercase tracking-widest text-slate-500 mt-2">Pelanggan Puas</div></div>
+        <div><div class="text-4xl md:text-5xl font-serif font-bold text-deep-navy">50+</div><div class="text-sm uppercase tracking-widest text-slate-500 mt-2">Unit Premium</div></div>
+        <div><div class="text-4xl md:text-5xl font-serif font-bold text-blue-600">24/7</div><div class="text-sm uppercase tracking-widest text-slate-500 mt-2">Layanan Darurat</div></div>
+    </div>
+</section>
+
+<!-- ARMADA (PAKET) - Data statis mobil mewah -->
+<section id="paket" class="py-28 px-4 bg-[#faf9f6]">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-20">
+            <div class="max-w-xl">
+                <span class="accent-blue-text text-sm uppercase tracking-[0.3em] font-bold">Armada Terbaik</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-deep-navy mt-4 leading-tight">Pilihan Mobil Premium Untuk Anda</h2>
+                <p class="text-slate-600 text-lg mt-6 leading-relaxed">Setiap unit melalui inspeksi 150 titik untuk memastikan keselamatan dan kenyamanan maksimal.</p>
+            </div>
+            <a href="#" class="hidden md:flex items-center gap-2 text-deep-navy font-bold border-b-2 accent-blue-border pb-1 hover:gap-4 transition-all" onclick="alertDemo('Semua armada ditampilkan di sini.')">Lihat Semua <span>→</span></a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10" id="carContainer">
+            <!-- Mobil statis akan diisi dengan JS, tapi kita juga bisa langsung hardcode agar lebih cepat -->
+        </div>
+    </div>
+</section>
+
+<!-- KEUNGGULAN (blue gradient section) -->
+<section class="py-28 px-4 bg-deep-navy text-white">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="accent-blue-text text-sm uppercase tracking-[0.3em] font-bold">Keunggulan</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mt-4 mb-8">Mengapa Memilih Kami?</h2>
+                <p class="text-slate-300 text-lg leading-relaxed mb-12">Kami menggabungkan kemewahan, keandalan, dan kemudahan dalam satu layanan.</p>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 blue-gradient rounded-full flex items-center justify-center text-white flex-shrink-0"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                        <div><h4 class="text-xl font-semibold mb-1">Armada Terawat</h4><p class="text-slate-400 text-sm">Servis rutin dan asuransi komprehensif.</p></div>
+                    </div>
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 blue-gradient rounded-full flex items-center justify-center text-white flex-shrink-0"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                        <div><h4 class="text-xl font-semibold mb-1">Proses Cepat</h4><p class="text-slate-400 text-sm">Verifikasi digital, siap jalan dalam 15 menit.</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&q=80" class="rounded-3xl h-64 object-cover w-full shadow-2xl" alt="Luxury car">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80" class="rounded-3xl h-80 object-cover w-full mt-8 shadow-2xl" alt="Interior car">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CARA SEWA -->
+<section id="cara-sewa" class="py-28 px-4 bg-white">
+    <div class="max-w-7xl mx-auto text-center">
+        <span class="accent-blue-text text-sm uppercase tracking-[0.3em] font-bold">Prosedur</span>
+        <h2 class="text-4xl md:text-5xl font-serif font-bold text-deep-navy mt-4 mb-16">Sewa Mobil dalam 3 Langkah</h2>
+        <div class="grid md:grid-cols-3 gap-12 lg:gap-20">
+            <div><div class="w-24 h-24 mx-auto blue-gradient rounded-full flex items-center justify-center text-white text-3xl font-serif font-bold mb-8 shadow-xl">1</div><h3 class="text-2xl font-serif font-semibold mb-4">Pilih Mobil</h3><p class="text-slate-500 leading-relaxed">Pilih unit premium yang sesuai dengan kebutuhan Anda.</p></div>
+            <div><div class="w-24 h-24 mx-auto blue-gradient rounded-full flex items-center justify-center text-white text-3xl font-serif font-bold mb-8 shadow-xl">2</div><h3 class="text-2xl font-serif font-semibold mb-4">Verifikasi</h3><p class="text-slate-500 leading-relaxed">Lengkapi data secara online dengan sistem yang aman.</p></div>
+            <div><div class="w-24 h-24 mx-auto blue-gradient rounded-full flex items-center justify-center text-white text-3xl font-serif font-bold mb-8 shadow-xl">3</div><h3 class="text-2xl font-serif font-semibold mb-4">Mulai Jalan</h3><p class="text-slate-500 leading-relaxed">Ambil unit atau kami antar ke lokasi Anda.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIAL SECTION (ditambahkan karena ada di navbar) -->
+<section id="testimonial" class="py-28 px-4 bg-slate-50">
+    <div class="max-w-7xl mx-auto text-center">
+        <span class="accent-blue-text text-sm uppercase tracking-[0.3em] font-bold">Testimonial</span>
+        <h2 class="text-4xl md:text-5xl font-serif font-bold text-deep-navy mt-4 mb-16">Apa Kata Mereka?</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-3xl shadow-md border border-slate-100"><p class="text-slate-600 italic mb-6">"Mobil mewah, pelayanan ramah, proses cepat. Recommended!"</p><div class="font-bold text-deep-navy">— Andi Wijaya</div><div class="text-sm text-blue-600">CEO, PT Maju Jaya</div></div>
+            <div class="bg-white p-8 rounded-3xl shadow-md border border-slate-100"><p class="text-slate-600 italic mb-6">"Armada sangat terawat, supir profesional. Pengalaman luar biasa."</p><div class="font-bold text-deep-navy">— Sarah M.</div><div class="text-sm text-blue-600">Influencer Travel</div></div>
+            <div class="bg-white p-8 rounded-3xl shadow-md border border-slate-100"><p class="text-slate-600 italic mb-6">"Layanan 24 jam tanggap, mobil selalu dalam kondisi prima."</p><div class="font-bold text-deep-navy">— Budi Santoso</div><div class="text-sm text-blue-600">Pengusaha</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-deep-navy text-white pt-20 pb-10 px-4">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-4 gap-12 mb-16">
+            <div><div class="flex items-center gap-2 mb-6"><div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center"><span class="text-white font-serif text-2xl font-bold">J</span></div><span class="text-2xl font-serif font-bold">Juragan<span class="accent-blue-text">Mobil</span></span></div><p class="text-slate-400 text-sm leading-relaxed">Premium car rental yang mengutamakan kenyamanan dan kepuasan pelanggan.</p></div>
+            <div><h4 class="text-lg font-semibold mb-6 accent-blue-text">Jelajahi</h4><ul class="space-y-3 text-slate-300 text-sm"><li><a href="#" onclick="alertDemo('Armada Kami: tersedia 50+ unit premium.')" class="hover:text-blue-400 transition">Armada Kami</a></li><li><a href="#" onclick="alertDemo('Panduan sewa: 3 langkah mudah.')" class="hover:text-blue-400 transition">Panduan Sewa</a></li><li><a href="#" onclick="alertDemo('Lokasi kami: Jakarta, Surabaya, Bali.')" class="hover:text-blue-400 transition">Lokasi</a></li></ul></div>
+            <div><h4 class="text-lg font-semibold mb-6 accent-blue-text">Bantuan</h4><ul class="space-y-3 text-slate-300 text-sm"><li><a href="#" onclick="alertDemo('Pusat Bantuan: hubungi 021-12345678.')" class="hover:text-blue-400 transition">Pusat Bantuan</a></li><li><a href="#" onclick="alertDemo('Kontak: cs@juragonmobil.com')" class="hover:text-blue-400 transition">Kontak Kami</a></li></ul></div>
+            <div><h4 class="text-lg font-semibold mb-6 accent-blue-text">Newsletter</h4><form class="flex gap-2" onsubmit="event.preventDefault(); alertDemo('Terima kasih, demo newsletter berhasil.');"><input type="email" placeholder="Email" class="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white w-full text-sm outline-none"><button class="px-4 py-3 blue-gradient rounded-xl transition" type="submit"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></button></form></div>
+        </div>
+        <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500"><p>© 2026 JuraganMobil. Luxury Fleet Management.</p><div class="flex gap-6 mt-4 md:mt-0"><a href="#" onclick="alertDemo('Instagram: @juragonmobil')" class="hover:text-blue-400 transition">Instagram</a><a href="#" onclick="alertDemo('Facebook: JuraganMobil')" class="hover:text-blue-400 transition">Facebook</a><a href="#" onclick="alertDemo('Twitter: @juragonmobil')" class="hover:text-blue-400 transition">Twitter</a></div></div>
+    </div>
+</footer>
+
+<script>
+    // Fungsi alert untuk demo
+    function alertDemo(message) {
+        alert("✨ DEMO: " + message);
+    }
+
+    // Data mobil statis (menggantikan database PHP)
+    const carsData = [
+        { id: 1, nama: "BMW M4 Competition", kondisi: "BARU", keterangan: "Performa tinggi dengan mesin 510 hp, handling presisi dan desain sporty elegan.", foto: "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&q=80&w=800" },
+        { id: 2, nama: "Mercedes-Benz C300 AMG", kondisi: "BARU", keterangan: "Kenyamanan eksekutif dengan teknologi canggih, interior kulit premium.", foto: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&q=80&w=800" },
+        { id: 3, nama: "Porsche Cayenne Turbo", kondisi: "BEKAS MEWAH", keterangan: "SUV mewah dengan performa ganas, kondisi terawat seperti baru.", foto: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800" },
+        { id: 4, nama: "Lamborghini Urus", kondisi: "BARU", keterangan: "Super SUV ikonik, akselerasi 0-100 dalam 3.6 detik.", foto: "https://images.unsplash.com/photo-1631295868223-63228b10f8c4?auto=format&fit=crop&q=80&w=800" },
+        { id: 5, nama: "Range Rover Velar", kondisi: "PREMIUM", keterangan: "Kemewahan off-road dengan kabin minimalis modern.", foto: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&q=80&w=800" },
+        { id: 6, nama: "Tesla Model S Plaid", kondisi: "ELEKTRIK", keterangan: "Mobil listrik dengan teknologi otonom, performa supercar.", foto: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&q=80&w=800" }
+    ];
+
+    // Fungsi render mobil ke dalam container
+    function renderCars(cars) {
+        const container = document.getElementById('carContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        cars.forEach(car => {
+            const carCard = document.createElement('div');
+            carCard.className = 'group bg-white rounded-[2.5rem] border border-slate-200 overflow-hidden card-shadow hover:shadow-2xl transition-all duration-500 hover:-translate-y-2';
+            carCard.innerHTML = `
+                <div class="relative h-80 overflow-hidden">
+                    <img src="${car.foto}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="${car.nama}" onerror="this.src='https://placehold.co/800x600?text=No+Image'">
+                    <div class="absolute top-5 left-5 z-10">
+                        <span class="px-4 py-2 bg-white/90 backdrop-blur-sm rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 shadow-md">${car.kondisi}</span>
+                    </div>
+                    <div class="absolute inset-0 bg-blue-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-blue-600 cursor-pointer" onclick="alertDemo('Detail mobil ${car.nama}')">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <h3 class="text-2xl font-serif font-bold text-deep-navy mb-2 group-hover:text-blue-600 transition-colors">${car.nama}</h3>
+                    <p class="text-slate-500 text-sm mb-6 line-clamp-2">${car.keterangan}</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <button onclick="alertDemo('Pesan sekarang: ${car.nama}')" class="inline-flex items-center gap-2 font-bold text-deep-navy group-hover:gap-4 transition-all">
+                            Pesan Sekarang
+                            <svg class="w-5 h-5 accent-blue-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(carCard);
+        });
+    }
+
+    // Fitur Pencarian (live filter)
+    function filterCars() {
+        const searchInput = document.getElementById('searchCarInput');
+        const keyword = searchInput.value.toLowerCase();
+        const filtered = carsData.filter(car => car.nama.toLowerCase().includes(keyword) || car.keterangan.toLowerCase().includes(keyword));
+        renderCars(filtered);
+        if(filtered.length === 0) {
+            const container = document.getElementById('carContainer');
+            container.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">Tidak ada mobil yang cocok dengan pencarian "${keyword}"</div>`;
+        }
+    }
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCars(carsData);
+        
+        // Event listener untuk input pencarian
+        const searchInput = document.getElementById('searchCarInput');
+        if(searchInput) {
+            searchInput.addEventListener('keyup', filterCars);
+        }
+        
+        // Tombol jelajahi sekarang -> scroll ke bagian armada
+        const exploreBtn = document.getElementById('exploreBtn');
+        if(exploreBtn) {
+            exploreBtn.addEventListener('click', () => {
+                document.getElementById('paket').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+        
+        // Efek scroll navbar
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2');
+            }
+        });
+        
+        // Event tambahan untuk link "Lihat Semua" jika ingin smooth
+        const lihatSemua = document.querySelector('.border-b-2.accent-blue-border');
+        if(lihatSemua) {
+            lihatSemua.addEventListener('click', (e) => {
+                e.preventDefault();
+                alertDemo('Seluruh armada premium sudah ditampilkan di halaman ini.');
+            });
+        }
+    });
+    
+    // Override console untuk menjaga konsistensi demo (tidak wajib)
+    console.log("JuraganMobil Demo Statis — Siap digunakan tanpa PHP");
+</script>
+</body>
+</html>
